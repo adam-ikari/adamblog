@@ -38,6 +38,7 @@ date: 2026-12-14
 | Kimi Code CLI | 月之暗面 | 终端 TUI、浏览器、远程控制 | Kimi,也可配别家 | Kimi Code 订阅 / API |
 | opencode | anomalyco,开源 MIT | 终端 TUI、桌面 App(beta)、Web | 任意 provider | OpenCode Go $10/月 / Console / API |
 | GLM(Z.ai) | 智谱 | ZCode,及 20+ 工具的插件式接入 | GLM-5.4 / 5.3 / 5.3-Flash | GLM Coding Plan |
+| WorkBuddy | 腾讯云 CodeBuddy 团队 | 桌面 App、移动端、云端沙箱 | 多模型(Kimi、MiniMax、GLM、DeepSeek、混元等) | 积分订阅 / 企业版 |
 
 Claude Code 是这个形态最早的样板之一,现在已经铺到终端、VS Code、JetBrains、桌面应用和 Web 五个面。五处接的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置在哪儿都生效。它厚的地方在 harness:skills 打包可复用的流程,hooks 在动作前后跑脚本,subagent 并行拆活,往外还有 Agent SDK 让你拿它的工具和权限模型搭自己的 Agent。终端、VS Code 和 JetBrains 里也能接第三方模型服务商,不过最顺的体验还是配 Claude。
 
@@ -54,6 +55,7 @@ Kimi 这边,老的 Python 版 Kimi CLI 已经归档,官方让它下线,新的叫
 opencode 走的是纯开源路线:MIT 协议,终端 TUI、桌面 App(beta)和 Web 三种形态,内置 build、plan 两个 Agent 加一个 general 子 Agent。它自己不押注模型,`/connect` 接几十家 provider,也能接本地模型。官方另提供 OpenCode Console 和每月 $10 的 OpenCode Go 订阅,算是一种壳开源、托管入口收费的做法。
 
 GLM 的位置又不同:智谱卖模型额度和一整套编码套餐,Agent 由用户自己挑。GLM Coding Plan 覆盖 GLM-5.4、5.3、5.3-Flash,官方列出的可用工具包括 ZCode、Claude Code、Codex、OpenCode、Cline、OpenClaw 等 20 多个,Lite、Pro、Max 三档按 credits 计。自有入口是 ZCode,但不是唯一选择。
+WorkBuddy 是腾讯云 CodeBuddy 团队的桌面 Agent 工作台,2026 年 3 月 9 日公测,和偏开发的 CodeBuddy 共用底座,它自己面向办公。入口不止终端:Windows/macOS 客户端、移动端和云端沙箱都在,本地模式直接读文件,云端沙箱落在腾讯云机房。三种模式 Craft、Plan、Ask 分别对应直接执行、先出方案、只谈不动手。模型可组合,内置 Kimi、MiniMax、GLM、DeepSeek、混元等,也支持填自己的 API key;Skills 兼容 OpenClaw 生态,MCP 能挂外部工具,企业微信、腾讯文档、腾讯会议是原生集成。拿它和前面的编程 Agent 比,差异不在 harness 的深浅,在交付物:Claude Code 这类交的是代码改动,WorkBuddy 交的是 PPT、Excel、报表、网页。
 
 把功能表摊开看,这些产品越来越像:计划模式、子 Agent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎成了标配。真正拉开差距的是三件事:模型能不能换、入口铺得多宽、计费是订阅还是按量。第一件决定你有没有议价权,第二件决定你在哪干活都顺手,第三件决定月底账单长什么样。
 
@@ -100,6 +102,17 @@ Together、Fireworks、Groq、Replicate、Modal 这类公司卖的是推理托�
 混合计费也常见:ChatGPT Business 每个标准席位每月带 $20 的 API credits,高级席位 $100,整个 workspace 池化上限 $500,年付一次给一年。
 
 国产这几家的订阅结构差别比海外更大。GLM Coding Plan 从每月 $18 起,分 Lite、Pro、Max,额度按 5 小时和每周两道:5 小时分别是 2,000、12,000、28,000 credits,每周 10,000、60,000、140,000,非高峰时段按五折计,另有可加购的 Credits Pack。月之暗面把产品拆成三条线:Kimi 会员、Kimi Code、开放平台 API。API 只有按量计费,没有订阅;后两者是订阅产品,具体价格在 kimi.com 与 code.kimi.ai 上,以官网为准。火山方舟的 Agent Plan 分 Small、Medium、Large、Max 四档,Small 每月 20,000 燃料值,后三档 5x、12.5x、25x,Small 和 Medium 限时 9.9 元起。opencode 的 OpenCode Go 是每月 $10。
+WorkBuddy 是积分制,价格分个人版和跨应用会员两条线(连续包月 7 折,连续包年 5.6 折):
+
+| 套餐 | 每月积分 | 标价 |
+|---|---:|---:|
+| 体验版 | 500 | 免费 |
+| 标准版 | 4,000 | ¥99(活动 ¥70) |
+| 高级版 | 9,000 | ¥199(活动 ¥140) |
+| 旗舰版 | 50,000 | ¥999 |
+| Buddy One VIP | 50,000,跨应用共享 | ¥700(原价 ¥1399) |
+
+积分是内部计价单位,不是 token 数,不同模型和工具扣多少分以官方计费页为准。Buddy One VIP 把 WorkBuddy 旗舰版、腾讯会议专业版、腾讯文档超级会员 Plus、ima 和腾讯网盘的额度放进同一个池子,带 1TB 共享存储,适合本来就在腾讯生态里办公的人。
 
 我的建议很直接:个人先从订阅开始,因为你不知道自己一个月会用多少;跑满一个月,再看用量记录决定续订阅还是转 API。团队反过来,按量加云平台更可控,但一定先设预算上限和速率限制。一个失控的 Agent 跑一晚上,能烧掉一个月的席位费。
 
