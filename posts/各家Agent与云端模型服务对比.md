@@ -27,7 +27,7 @@ date: 2026-12-14
 再往外还有两层分销:云平台(AWS Bedrock、Google Cloud)把模型打包进企业账号,聚合器(OpenRouter)把几百个模型塞进一个接口。
 
 ## Agent 这一层
-下面只看命令行和桌面这两类入口,IDE 原生和纯云端自主型的 Agent 另算。
+下面按入口分:命令行与桌面一类的编程 Agent、以云端异步为主的自主 Agent、以及办公型的桌面 Agent。IDE 原生的产品(如 Cursor)这次没有逐家展开。
 
 | 产品 | 厂商 | 主要形态 | 模型 | 计费入口 |
 |---|---|---|---|---|
@@ -40,6 +40,9 @@ date: 2026-12-14
 | opencode | anomalyco,开源 MIT | 终端 TUI、桌面 App(beta)、Web | 任意 provider | OpenCode Go $10/月 / Console / API |
 | GLM(Z.ai) | 智谱 | ZCode,及 20+ 工具的插件式接入 | GLM-5.4 / 5.3 / 5.3-Flash | GLM Coding Plan |
 | WorkBuddy | 腾讯云 CodeBuddy 团队 | 桌面 App、移动端、云端沙箱 | 多模型(Kimi、MiniMax、GLM、DeepSeek、混元等) | 积分订阅 / 企业版 |
+| Devin | Cognition | Web 工作台、嵌入 IDE、终端 CLI、Slack | 自家路由 | 个人 / 团队订阅,按量 |
+| GitHub Copilot | GitHub / 微软 | CLI、桌面 App、IDE、GitHub.com 与移动端 | 多模型,可自带密钥 | Copilot 订阅,含 AI credits |
+| Manus | Manus AI | Web、桌面 App、移动端 | 多模型 | 订阅(个人 / 团队) |
 
 Claude Code 是这个形态最早的样板之一,现在已经铺到终端、VS Code、JetBrains、桌面应用和 Web 五个面。五处接的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置在哪儿都生效。它厚的地方在 harness:skills 打包可复用的流程,hooks 在动作前后跑脚本,subagent 并行拆活,往外还有 Agent SDK 让你拿它的工具和权限模型搭自己的 Agent。终端、VS Code 和 JetBrains 里也能接第三方模型服务商,不过最顺的体验还是配 Claude。
 
@@ -58,6 +61,14 @@ opencode 走的是纯开源路线:MIT 协议,终端 TUI、桌面 App(beta)和 We
 GLM 的位置又不同:智谱卖模型额度和一整套编码套餐,Agent 由用户自己挑。GLM Coding Plan 覆盖 GLM-5.4、5.3、5.3-Flash,官方列出的可用工具包括 ZCode、Claude Code、Codex、OpenCode、Cline、OpenClaw 等 20 多个,Lite、Pro、Max 三档按 credits 计。自有入口是 ZCode,但不是唯一选择。
 
 WorkBuddy 是腾讯云 CodeBuddy 团队的桌面 Agent 工作台,2026 年 3 月 9 日公测,和偏开发的 CodeBuddy 共用底座,它自己面向办公。它的入口不在终端:Windows/macOS 客户端、移动端和云端沙箱都在,本地模式直接读文件,云端沙箱落在腾讯云机房。三种模式 Craft、Plan、Ask 分别对应直接执行、先出方案、只谈不动手。模型可组合,内置 Kimi、MiniMax、GLM、DeepSeek、混元等,也支持填自己的 API key;Skills 兼容 OpenClaw 生态,MCP 能挂外部工具,企业微信、腾讯文档、腾讯会议是原生集成。拿它和前面的编程 Agent 比,差异在交付物:Claude Code 这类交的是代码改动,WorkBuddy 交的是 PPT、Excel、报表、网页。
+
+Devin 走的是另一条路:它把自己定位成"能干三小时活"的自主软件工程师,主界面是云端 Web 工作台,里面带 shell、IDE 和浏览器,你可以在它干活时接过去;终端另有 Devin CLI,长任务用 `/handoff` 交回云端。它卖的是并行处理积压任务,不是逐行结对。
+
+GitHub Copilot 则是入口最全的一家:CLI、桌面 App、各家 IDE、GitHub.com 和移动端,外加 PR 审查、定时自动化、动态工作流,模型可以选,也可以自带密钥。它的优势不在某一个 harness,而在和代码托管绑在一起的工作流。
+
+Manus 把同类能力搬到了通用办公场景:Web、桌面 App、移动端都能用,擅长把一句话变成幻灯片、网站、视频和研究报告。它和 WorkBuddy 是一类的,区别是 Manus 不绑定某个办公套件。
+
+Cursor 是 IDE 原生 Agent 的代表,但它的文档入口最近重定向到了别处,这次没能核到一手资料,就不硬写了,以官方为准。
 
 把功能表摊开看,这些产品越来越像:计划模式、子 Agent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎成了标配。真正拉开差距的是三件事:模型能不能换、入口铺得多宽、计费是订阅还是按量。第一件决定你有没有议价权,第二件决定你在哪干活都顺手,第三件决定月底账单长什么样。
 
