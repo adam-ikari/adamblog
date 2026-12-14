@@ -1,7 +1,7 @@
 ---
 title: "各家 Agent 与云端模型服务:一份对照"
 description: 把编程 Agent 与模型服务拆成三层来比:哪家的 harness 好用、模型从哪儿买、订阅和按量计费各适合谁。
-summary: 模型、模型服务、Agent 是三层东西,混着谈只会得出半对半错的结论。把 2026 年底的编程 Agent 与四类模型服务渠道放在一起对照,给出核到的订阅价格、计费结构,以及个人、团队、产品三类场景的选择顺序。
+summary: 模型、模型服务、Agent 是三层东西,混着谈只会得出半对半错的结论。把 2026 年底的编程 Agent(命令行与桌面)和各类模型服务渠道放在一起对照,给出核到的订阅价格、计费结构,以及个人、团队、产品三类场景的选择顺序。
 category: AI工具
 tags: [AI Agent, 大模型, API, 云计算, 编程工具]
 recommend: false
@@ -30,12 +30,14 @@ date: 2026-12-14
 
 | 产品 | 厂商 | 主要形态 | 模型 | 计费入口 |
 |---|---|---|---|---|
-| Claude Code | Anthropic | 终端、IDE、桌面、Web | Claude,终端与 IDE 也可接第三方 | Claude 订阅 / Console |
-| Codex | OpenAI | 终端、IDE、云端任务 | GPT 系列 | ChatGPT 计划 / API |
+| Claude Code | Anthropic | 终端、VS Code/JetBrains、桌面 App、Web | Claude,终端与 IDE 也可接第三方 | Claude 订阅 / Console |
+| Codex | OpenAI | 终端、IDE 扩展、ChatGPT 桌面 App、云端任务 | GPT 系列 | ChatGPT 计划 / API |
 | Antigravity(含 CLI) | Google | App、CLI、IDE 扩展、SDK | Gemini 4,含合作模型 | 免费档 / AI Pro·Ultra / 企业 |
 | Grok Build | xAI | 桌面 Agents Window、终端 | Grok | grok.com 套餐 |
 | Qwen Code | 阿里 | 终端、桌面、Web、编辑器、聊天 | Qwen,也接别家协议与本地模型 | Qwen 订阅 / API key |
-| Kimi Code CLI | 月之暗面 | 终端 | Kimi | 账号登录 / API |
+| Kimi Code CLI | 月之暗面 | 终端 TUI、浏览器、远程控制 | Kimi,也可配别家 | Kimi Code 订阅 / API |
+| opencode | anomalyco,开源 MIT | 终端 TUI、桌面 App(beta)、Web | 任意 provider | OpenCode Go $10/月 / Console / API |
+| GLM(Z.ai) | 智谱 | ZCode,及 20+ 工具的插件式接入 | GLM-5.4 / 5.3 / 5.3-Flash | GLM Coding Plan |
 
 Claude Code 是这个形态最早的样板之一,现在已经铺到终端、VS Code、JetBrains、桌面应用和 Web 五个面。五处接的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置在哪儿都生效。它厚的地方在 harness:skills 打包可复用的流程,hooks 在动作前后跑脚本,subagent 并行拆活,往外还有 Agent SDK 让你拿它的工具和权限模型搭自己的 Agent。终端、VS Code 和 JetBrains 里也能接第三方模型服务商,不过最顺的体验还是配 Claude。
 
@@ -47,9 +49,13 @@ Grok Build 是 xAI 的编程 Agent,桌面端叫 Agents Window,终端里是 `grok
 
 Qwen Code 是这批里模型自由度最大的一家。它开源(Apache-2.0),OpenAI、Anthropic、Gemini、Qwen 四种协议都接,也能指向 Ollama 或 vLLM 跑本地模型;形态从终端一直铺到桌面、Web、VS Code/Zed/JetBrains,甚至钉钉、微信、飞书这类聊天入口,并给出 TS、Python、Java 三套 SDK。对国内团队来说,"壳可以自己改、模型可以自己换"是它最实在的卖点。
 
-Kimi 这边,老的 Python 版 Kimi CLI 已经归档,官方让它下线,新的叫 Kimi Code CLI。装法是一条脚本,或者 brew、npm 上的 `@moonshot-ai/kimi-code`。它的定位和别家终端 Agent 差不多,差异主要在 Kimi 模型本身和价格。
+Kimi 这边,老的 Python 版 Kimi CLI 已经归档,官方让它下线,新的叫 Kimi Code CLI:TypeScript 写的终端 TUI,单文件安装脚本或 npm 包 `@moonshot-ai/kimi-code`,另有浏览器界面和远程控制。登录可以走 Kimi Code 的 OAuth,也可以用开放平台的 API key;想接 Anthropic、OpenAI、Google 的模型,改 `~/.kimi-code/config.toml` 就行。它的订阅要分清:Kimi API 开放平台只有按量计费,没有订阅制;订阅在 Kimi 会员和 Kimi Code 这两条产品线上,别把三者的账单混为一谈。
 
-把功能表摊开看,六家越来越像:计划模式、子 Agent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎成了标配。真正拉开差距的是三件事:模型能不能换、入口铺得多宽、计费是订阅还是按量。第一件决定你有没有议价权,第二件决定你在哪干活都顺手,第三件决定月底账单长什么样。
+opencode 走的是纯开源路线:MIT 协议,终端 TUI、桌面 App(beta)和 Web 三种形态,内置 build、plan 两个 Agent 加一个 general 子 Agent。它自己不押注模型,`/connect` 接几十家 provider,也能接本地模型。官方另提供 OpenCode Console 和每月 $10 的 OpenCode Go 订阅,算是一种壳开源、托管入口收费的做法。
+
+GLM 的位置又不同:智谱卖模型额度和一整套编码套餐,Agent 由用户自己挑。GLM Coding Plan 覆盖 GLM-5.4、5.3、5.3-Flash,官方列出的可用工具包括 ZCode、Claude Code、Codex、OpenCode、Cline、OpenClaw 等 20 多个,Lite、Pro、Max 三档按 credits 计。自有入口是 ZCode,但不是唯一选择。
+
+把功能表摊开看,这些产品越来越像:计划模式、子 Agent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎成了标配。真正拉开差距的是三件事:模型能不能换、入口铺得多宽、计费是订阅还是按量。第一件决定你有没有议价权,第二件决定你在哪干活都顺手,第三件决定月底账单长什么样。
 
 ## 模型服务这一层
 
@@ -61,10 +67,15 @@ Agent 只是壳,烧的是模型服务。买法大致四种,同一个模型可能
 | 云平台 | AWS Bedrock、Google Cloud / Gemini Enterprise | 合规、区域、审计、既有云合同 | 企业 |
 | 聚合器 | OpenRouter | 一个接口几百个模型、fallback、BYOK | 评测、多模型产品 |
 | 推理托管 | Together、Fireworks、Groq、Replicate、Modal | 吞吐、延迟、部署与托管 | 自建服务、大规模推理 |
+| 国内一站式平台 | 火山方舟 | 豆包与第三方模型、Agent Plan 订阅 | 国内团队、一个账号跑多模型 |
 
 ### 官方直连
 
 每家模型公司都有自己的 API。Anthropic 的 Claude 家族现在是 Fable、Opus、Sonnet、Haiku 四条线,API 按百万 token 计费,缓存和批处理另有价目。OpenAI 的主入口是 Responses API,文档的入门指引以 GPT-6.3 为例,GPT Sol 是另一条家族,老的 Assistants API 已经进了迁移名单。Google 把 Gemini 4 的 Argon、Neon、Carbon、Hydrogen 和几代 Flash 放在 Gemini API 上,AI Studio 有免费额度,付费档带上下文缓存和五折的 Batch。DeepSeek 的 V4.1 Flash 刚更新到 V4.1-Flash-1214,文档和价格页一向写得直白。阿里 Qwen、月之暗面 Kimi、智谱 GLM、xAI Grok 各有 API 与订阅入口。
+
+### 国内的一站式平台:火山方舟
+
+火山方舟是字节的一站式平台,主力是自家的 Doubao 系列:文本有 Doubao-Seed-Evolving 和 Seed-2.1-pro/turbo,视频有 Seedance,图像有 Seedream,另有语音合成、声音复刻和向量化模型。它同时也是多模型货架,Agent Plan 里能选 MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K3.1-pro 等第三方模型。计费有三种并存的方式:Doubao-Seed-Evolving 按量是每百万输入 6 元、输出 30 元;每天可领单个模型最高 500 万免费 token;Agent Plan 则是订阅,分 Small、Medium、Large、Max,额度以"Agent 燃料值"计,Small 每月 20,000,后三档是 5 倍、12.5 倍、25 倍,Small 和 Medium 限时 9.9 元起。配套的方舟 CLI 能接 Claude Code、Cursor、TRAE,Agent Plan 也明说支持 Claude Code、Codex CLI、TRAE、OpenCode,以及 OpenClaw、Hermes Agent 这类通用 Agent。对国内用户,它解决的是网络和发票的问题,模型本身是不是最好另说。
 
 ### 云平台
 
@@ -87,6 +98,8 @@ Together、Fireworks、Groq、Replicate、Modal 这类公司卖的是推理托�
 按量计费按百万 token 算,输入、输出、缓存命中各不同价。Gemini 官方价格页上的文本模型,便宜的一档是每百万 token 输入 $0.75、输出 $3.75,贵的到 $7.20/$36,差近十倍。同一个 Agent 换个模型,账单能差一个量级,这不是运营技巧,是价目表本身。
 
 混合计费也常见:ChatGPT Business 每个标准席位每月带 $20 的 API credits,高级席位 $100,整个 workspace 池化上限 $500,年付一次给一年。
+
+国产这几家的订阅结构差别比海外更大。GLM Coding Plan 从每月 $18 起,分 Lite、Pro、Max,额度按 5 小时和每周两道:5 小时分别是 2,000、12,000、28,000 credits,每周 10,000、60,000、140,000,非高峰时段按五折计,另有可加购的 Credits Pack。月之暗面把产品拆成三条线:Kimi 会员、Kimi Code、开放平台 API。API 只有按量计费,没有订阅;后两者是订阅产品,具体价格在 kimi.com 与 code.kimi.ai 上,以官网为准。火山方舟的 Agent Plan 分 Small、Medium、Large、Max 四档,Small 每月 20,000 燃料值,后三档 5x、12.5x、25x,Small 和 Medium 限时 9.9 元起。opencode 的 OpenCode Go 是每月 $10。
 
 我的建议很直接:个人先从订阅开始,因为你不知道自己一个月会用多少;跑满一个月,再看用量记录决定续订阅还是转 API。团队反过来,按量加云平台更可控,但一定先设预算上限和速率限制。一个失控的 Agent 跑一晚上,能烧掉一个月的席位费。
 
@@ -117,6 +130,7 @@ flowchart TD
 - **Agent 能换模型,不等于效果等价**。harness 的提示词、工具定义都是对着特定模型调过的,同一个模型换到别家壳里,表现可能差一截。
 - **区域与账号类型会挡人**。Gemini Enterprise 里的第三方模型要管理员显式开启;Antigravity 的个人订阅要求个人 Google 账号,公司的 Workspace 账号得走 Gemini Enterprise 或自己的 Google Cloud 项目。
 - **免费额度适合试用,不适合赶 deadline**。配额按周刷新,容量紧张时试用额度还会更低。
+- **模型套餐和 Agent 订阅可能是两笔账**。用 GLM Coding Plan 或方舟 Agent Plan 在 Claude Code 里跑,通常只需要模型套餐;再叠加一份 Agent 订阅,很容易为同一份能力付两遍钱。先看清账单开给谁。
 
 ## 总结
 
