@@ -63,41 +63,55 @@ date: 2026-12-14
 | GitHub Copilot | GitHub / 微软 | CLI、桌面 App、IDE、GitHub.com 与移动端 | 多模型,可自带密钥 | Copilot 订阅,含 AI credits |
 | Manus | Manus AI | Web、桌面 App、移动端 | 多模型 | 订阅(个人 / 团队) |
 
-### 编程 Agent
+### Claude Code
 
 Claude Code 是这个形态最早的样板之一,现在已经覆盖终端、VS Code、JetBrains、桌面应用和 Web 五个入口。五处接入的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置在哪儿都生效。
 
 它的厚度在 harness:skills 把可复用的流程打包,hooks 在动作前后运行脚本,subagent 并行拆分任务。再往外还有 Agent SDK,可以拿它的工具和权限模型搭建自己的 Agent。终端、VS Code 和 JetBrains 里也能接入第三方模型服务商,不过最顺的体验还是搭配 Claude。
 
+### Codex
+
 Codex 是产品和平台的组合。它既在 ChatGPT 的计划里,也在 API 里。底下还有一套 Agents API,负责沙箱、会话、工具和追踪。
 
 想自己搭 Agent,不必从零写会话管理和隔离环境。代价是整个工作流被推向 OpenAI 的托管环境。用它的团队通常已经有 ChatGPT 的席位,顺手就用了。
+
+### Antigravity(Google)
 
 Google 今年做了一次容易被忽略的调整。老的 Gemini CLI 收缩成面向 Gemini Code Assist 企业许可的工具,官方明说它不为 Gemini 4 系列调优。免费用户和 AI Pro/Ultra 订阅者的个人入口,在 6 月迁到了 Antigravity。
 
 现在 Antigravity 这个名字下面挂着 App、CLI、IDE 扩展和 SDK。合作模型里还列着 Claude Sonnet 5.5 和 Opus 5.5。
 
+### Grok Build
+
 Grok Build 是 xAI 的编程 Agent。桌面端叫 Agents Window,终端里是 `grok` 命令,支持 headless 运行和给编辑器用的 ACP 协议。
 
 Plan 模式、Find Issues 逐行审查、worktree、Subagent、后台 Agent 它都有,功能表和别家高度重合。生态还在建设,模型和入口都由 grok.com 提供。
+
+### Qwen Code
 
 Qwen Code 是这批里模型自由度最大的一家。它以 Apache-2.0 开源,OpenAI、Anthropic、Gemini、Qwen 四种协议都接入,也能指向 Ollama 或 vLLM 运行本地模型。
 
 形态从终端一直延伸到桌面、Web、VS Code/Zed/JetBrains,甚至钉钉、微信、飞书这类聊天入口,并给出 TS、Python、Java 三套 SDK。国内团队看重它,主要因为外壳可以自行修改、模型可以自行更换。
 
+### Kimi Code CLI
+
 Kimi 这边,老的 Python 版 Kimi CLI 已经归档,官方让它下线。新的叫 Kimi Code CLI,是 TypeScript 写的终端 TUI,另有浏览器界面和远程控制。
 
 登录可以走 Kimi Code 的 OAuth,也可以使用开放平台的 API key。想接入 Anthropic、OpenAI、Google 的模型,修改 `~/.kimi-code/config.toml` 即可。
+
+### opencode
 
 opencode 走的是纯开源路线。MIT 协议,终端 TUI、桌面 App(beta)和 Web 三种形态,内置 build、plan 两个 Agent 加一个 general Subagent。
 
 它自己不押注模型。`/connect` 接入几十家 provider,也能连接本地模型。官方另有 OpenCode Console 和 OpenCode Go 订阅。
 
+### GLM(ZCode)
+
 GLM 的位置又不同。智谱销售模型额度和一整套编码套餐,Agent 由用户自行选择。
 
 GLM Coding Plan 覆盖 GLM-5.4、5.3、5.3-Flash。官方列出的可用工具包括 ZCode、Claude Code、Codex、OpenCode、Cline、OpenClaw 等 20 多个。ZCode 是它自己的入口,但不是唯一选择。
 
-### 办公型 Agent
+### WorkBuddy
 
 WorkBuddy 是腾讯云 CodeBuddy 团队的桌面 Agent 工作台,2026 年 3 月 9 日公测。它和偏开发的 CodeBuddy 共用底座,自己面向办公。
 
@@ -105,21 +119,23 @@ WorkBuddy 是腾讯云 CodeBuddy 团队的桌面 Agent 工作台,2026 年 3 月 
 
 模型可以组合,内置 Kimi、MiniMax、GLM、DeepSeek、混元等,也支持填入自己的 API key。Skills 兼容 OpenClaw 生态,MCP 可以挂载外部工具,企业微信、腾讯文档、腾讯会议是原生集成。它和前面的编程 Agent 最大的不同在交付物:Claude Code 这类交出的是代码改动,WorkBuddy 交出的是 PPT、Excel、报表、网页。
 
+### Manus
+
 Manus 把同类能力扩展到通用办公场景。Web、桌面 App、移动端都能使用,一句话就能生成幻灯片、网站、视频和研究报告。它和 WorkBuddy 属于同一类,只是不绑定某个办公套件。
 
-### 自主与云端 Agent
+### Devin
 
 Devin 走的是另一条路。它把自己定位成"能干三小时活"的自主软件工程师,主界面是云端 Web 工作台,里面带 shell、IDE 和浏览器,它干活时你可以随时接管。终端另有 Devin CLI,长任务用 `/handoff` 交回云端。
 
 它提供的是并行清理积压任务,而不是逐行结对。
 
-### 入口最全的一家
+### GitHub Copilot
 
 GitHub Copilot 的入口最多。CLI、桌面 App、各家 IDE、GitHub.com 和移动端都有,外加 PR 审查、定时自动化、动态工作流。模型可以选择,也可以自带密钥。
 
 它真正占住的位置,是和代码托管绑在一起的那套工作流。单个 harness 反而次要。
 
-### 没有展开的
+### Cursor
 
 Cursor 是 IDE 原生 Agent 的代表。可它的文档入口最近重定向到了别处,这次没有核到一手资料,细节以官方为准。
 
