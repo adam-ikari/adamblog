@@ -1,5 +1,5 @@
 ---
-title: "各家 Agent 与云端模型服务:一份对照"
+title: "Agent、模型、模型服务:钱花在哪一层"
 description: 把编程 Agent(命令行与桌面)、模型和模型服务拆成三层来比:哪家的 harness 好用、模型从哪儿买、订阅与按量各适合谁,外加限速和中国大陆的可用性。
 summary: 模型、模型服务、Agent 是三层东西,混着谈只会得出半对半错的结论。文章把 2026 年底的编程 Agent(命令行与桌面)和各渠道放在一起对照,价格集中列在后面,另单独讲了限速、额度、速度,以及中国大陆能不能用、账号会不会被封。
 category: AI工具
@@ -8,7 +8,7 @@ recommend: false
 date: 2026-12-14
 ---
 
-# 各家 Agent 与云端模型服务:一份对照
+# Agent、模型、模型服务:钱花在哪一层
 
 ## 前言
 
@@ -16,13 +16,13 @@ date: 2026-12-14
 
 这两件事不在同一个层面上。模型是发电厂,Agent 是把电接到你桌上的线路和开关,模型服务是你买电的方式:包月、按度,或者从转售商手里批发。混在一起谈,很容易得出"Claude 比 GPT 强""订阅比 API 划算"这类半对半错的结论。
 
-这篇文章先把层次拆开,再看每一层在 2026 年底长成了什么样。价格单独放在一节,限速和速度也单独讲。最后是中国大陆的情况:哪些服务根本不向大陆开放,账号会不会被封。
+接下来先把层次拆开,再看每一层在 2026 年底的样子。价格集中列在后面,限速和中国大陆的可用性各有一节。
 
 ## 三层,不是一回事
 
 - **模型**决定能力上限:权重、训练方法、上下文长度。
 - **模型服务**决定你怎么用它:谁把模型跑起来、按什么计费、带不带缓存和批处理、数据存在哪个区域、能不能微调。
-- **Agent** 决定模型能看见什么、能动手做什么。读写文件、执行命令、调用 MCP 工具、开子 Agent、权限确认和沙箱,都在这一层。
+- **Agent** 决定模型能看见什么、能动手做什么。读写文件、执行命令、调用 MCP 工具、启动 Subagent、权限确认和沙箱,都在这一层。
 
 同一个人说"我在用 Claude",可能指订阅了 claude.ai,可能在 Claude Code 里敲命令,也可能在调 Anthropic 的 API。三者的账单和能做的事完全不同。
 
@@ -30,28 +30,23 @@ date: 2026-12-14
 
 ## 模型这一层
 
-这一层是能力上限,也是变化最快的一层。同一家厂商往往同时在售四五代型号,名字里还带日期或能力标签。
+这一层是能力上限,也是最难比较的一层。模型能干成什么,取决于它见过什么、上下文能装多长、能不能看图听音、思考要花多久。
 
-| 厂商 | 2026 年底在售的家族 |
-|---|---|
-| Anthropic | Claude:Fable、Opus、Sonnet、Haiku |
-| OpenAI | GPT-6.3,以及另一条 GPT Sol 家族 |
-| Google | Gemini 4 的多个型号,外加几代 Flash |
-| DeepSeek | V4.1 Flash |
-| 阿里 | Qwen |
-| 月之暗面 | Kimi |
-| 智谱 | GLM-5.4、5.3、5.3-Flash |
-| xAI | Grok |
-| 字节 | Doubao-Seed-Evolving、Seed-2.1(文本),Seedance(视频),Seedream(图像) |
-| MiniMax | MiniMax-M4 |
+型号名字通常分三段:家族名(Claude、Gemini)、代数(Sonnet 5.5、GPT-6.3),以及后缀(Pro、Flash、Mini、Turbo)。后缀通常对应速度和价格的分档,同一个家族里,Flash 这类偏快偏便宜,Pro 偏强偏贵。带日期的名字(V4.1-Flash-1214)则把某个时刻的权重固定下来。
 
-型号名会漂。同一个名字后面可能换了权重,同一条家族也可能一个月出两代。本文不逐个模型比分数,榜单每月都变,对选型的意义有限。
+同一个名字,在不同渠道不一定对应同一件东西。方舟上的 DeepSeek 版本就和官网不同步。上下文长度、是否开启推理模式,也可能因渠道而异。
 
-真正稳定的差别在下面两层。Agent 决定你能干什么,服务渠道决定你花多少钱、数据落在哪。
+对选型影响最大的几个维度是:能力、上下文长度、模态、速度、价格,以及是否开放权重。开放性尤其关键。Qwen 以 Apache-2.0 开源,可以自托管;闭源模型只能通过官方或授权渠道使用。这决定了你能不能更换 provider,也决定了数据能不能留在自己的机器上。
+
+各厂商在售的家族很多,完整名单放在附录。版本迭代太快:同一个名字在不同渠道对应的版本都对不上,DeepSeek 官网是 V4.1-Flash-1214,方舟上还是 V4.1-Flash-1017。
+
+真正稳定的差别在下面两层:Agent 决定你能完成什么,服务渠道决定你花多少钱、数据落在哪里。
 
 ## Agent 这一层
 
 下面按入口分:命令行与桌面一类的编程 Agent、以云端异步为主的自主 Agent、以及办公型的桌面 Agent。IDE 原生的产品(如 Cursor)这次没有逐家展开。
+
+拆开看,Agent 是模型、工具、权限与沙箱、上下文循环的组合。harness 就是这套组合的实现方式。同一个模型换一套 harness,结果可能差很多。
 
 | 产品 | 厂商 | 主要形态 | 模型 | 计费入口 |
 |---|---|---|---|---|
@@ -68,9 +63,11 @@ date: 2026-12-14
 | GitHub Copilot | GitHub / 微软 | CLI、桌面 App、IDE、GitHub.com 与移动端 | 多模型,可自带密钥 | Copilot 订阅,含 AI credits |
 | Manus | Manus AI | Web、桌面 App、移动端 | 多模型 | 订阅(个人 / 团队) |
 
-Claude Code 是这个形态最早的样板之一。现在它铺到终端、VS Code、JetBrains、桌面应用和 Web 五个面。五处接的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置,在哪儿都生效。
+### 编程 Agent
 
-它厚的地方在 harness。skills 把可复用的流程打包,hooks 在动作前后跑脚本,subagent 并行拆活。再往外还有 Agent SDK,可以拿它的工具和权限模型搭自己的 Agent。终端、VS Code 和 JetBrains 里也能接第三方模型服务商。不过最顺的体验还是配 Claude。
+Claude Code 是这个形态最早的样板之一,现在已经覆盖终端、VS Code、JetBrains、桌面应用和 Web 五个入口。五处接入的是同一个引擎,仓库里的 CLAUDE.md、设置和 MCP 配置在哪儿都生效。
+
+它的厚度在 harness:skills 把可复用的流程打包,hooks 在动作前后运行脚本,subagent 并行拆分任务。再往外还有 Agent SDK,可以拿它的工具和权限模型搭建自己的 Agent。终端、VS Code 和 JetBrains 里也能接入第三方模型服务商,不过最顺的体验还是搭配 Claude。
 
 Codex 是产品和平台的组合。它既在 ChatGPT 的计划里,也在 API 里。底下还有一套 Agents API,负责沙箱、会话、工具和追踪。
 
@@ -82,49 +79,59 @@ Google 今年做了一次容易被忽略的调整。老的 Gemini CLI 收缩成�
 
 Grok Build 是 xAI 的编程 Agent。桌面端叫 Agents Window,终端里是 `grok` 命令,支持 headless 运行和给编辑器用的 ACP 协议。
 
-Plan 模式、Find Issues 逐行审查、worktree、子 Agent、后台 Agent 它都有,功能表和别家高度重合。生态还在铺,模型和入口都挂在 grok.com 上。
+Plan 模式、Find Issues 逐行审查、worktree、Subagent、后台 Agent 它都有,功能表和别家高度重合。生态还在建设,模型和入口都由 grok.com 提供。
 
-Qwen Code 是这批里模型自由度最大的一家。它开源(Apache-2.0),OpenAI、Anthropic、Gemini、Qwen 四种协议都接,也能指向 Ollama 或 vLLM 跑本地模型。
+Qwen Code 是这批里模型自由度最大的一家。它以 Apache-2.0 开源,OpenAI、Anthropic、Gemini、Qwen 四种协议都接入,也能指向 Ollama 或 vLLM 运行本地模型。
 
-形态从终端一直铺到桌面、Web、VS Code/Zed/JetBrains,甚至钉钉、微信、飞书这类聊天入口,并给出 TS、Python、Java 三套 SDK。国内团队看重它,主要因为壳可以自己改、模型可以自己换。
+形态从终端一直延伸到桌面、Web、VS Code/Zed/JetBrains,甚至钉钉、微信、飞书这类聊天入口,并给出 TS、Python、Java 三套 SDK。国内团队看重它,主要因为外壳可以自行修改、模型可以自行更换。
 
 Kimi 这边,老的 Python 版 Kimi CLI 已经归档,官方让它下线。新的叫 Kimi Code CLI,是 TypeScript 写的终端 TUI,另有浏览器界面和远程控制。
 
-登录可以走 Kimi Code 的 OAuth,也可以用开放平台的 API key。想接 Anthropic、OpenAI、Google 的模型,改 `~/.kimi-code/config.toml` 就行。
+登录可以走 Kimi Code 的 OAuth,也可以使用开放平台的 API key。想接入 Anthropic、OpenAI、Google 的模型,修改 `~/.kimi-code/config.toml` 即可。
 
-opencode 走的是纯开源路线。MIT 协议,终端 TUI、桌面 App(beta)和 Web 三种形态,内置 build、plan 两个 Agent 加一个 general 子 Agent。
+opencode 走的是纯开源路线。MIT 协议,终端 TUI、桌面 App(beta)和 Web 三种形态,内置 build、plan 两个 Agent 加一个 general Subagent。
 
-它自己不押注模型。`/connect` 接几十家 provider,也能接本地模型。官方另有 OpenCode Console 和 OpenCode Go 订阅。
+它自己不押注模型。`/connect` 接入几十家 provider,也能连接本地模型。官方另有 OpenCode Console 和 OpenCode Go 订阅。
 
-GLM 的位置又不同。智谱卖模型额度和一整套编码套餐,Agent 由用户自己挑。
+GLM 的位置又不同。智谱销售模型额度和一整套编码套餐,Agent 由用户自行选择。
 
 GLM Coding Plan 覆盖 GLM-5.4、5.3、5.3-Flash。官方列出的可用工具包括 ZCode、Claude Code、Codex、OpenCode、Cline、OpenClaw 等 20 多个。ZCode 是它自己的入口,但不是唯一选择。
 
+### 办公型 Agent
+
 WorkBuddy 是腾讯云 CodeBuddy 团队的桌面 Agent 工作台,2026 年 3 月 9 日公测。它和偏开发的 CodeBuddy 共用底座,自己面向办公。
 
-入口在 Windows/macOS 客户端、移动端和云端沙箱,不在终端。本地模式直接读文件,云端沙箱落在腾讯云机房。Craft、Plan、Ask 三种模式分别对应直接执行、先出方案、只谈不动手。
+入口在 Windows/macOS 客户端、移动端和云端沙箱,不在终端。本地模式直接读取文件,云端沙箱部署在腾讯云机房。Craft、Plan、Ask 三种模式分别对应直接执行、先出方案、只谈不动手。
 
-模型可组合,内置 Kimi、MiniMax、GLM、DeepSeek、混元等,也支持填自己的 API key。Skills 兼容 OpenClaw 生态,MCP 能挂外部工具,企业微信、腾讯文档、腾讯会议是原生集成。它和前面的编程 Agent 最大的不同在交付物:Claude Code 这类交出来的是代码改动,WorkBuddy 交的是 PPT、Excel、报表、网页。
+模型可以组合,内置 Kimi、MiniMax、GLM、DeepSeek、混元等,也支持填入自己的 API key。Skills 兼容 OpenClaw 生态,MCP 可以挂载外部工具,企业微信、腾讯文档、腾讯会议是原生集成。它和前面的编程 Agent 最大的不同在交付物:Claude Code 这类交出的是代码改动,WorkBuddy 交出的是 PPT、Excel、报表、网页。
 
-Devin 走的是另一条路。它把自己定位成"能干三小时活"的自主软件工程师,主界面是云端 Web 工作台,里面带 shell、IDE 和浏览器,它干活时你可以随时接过去。终端另有 Devin CLI,长任务用 `/handoff` 交回云端。
+Manus 把同类能力扩展到通用办公场景。Web、桌面 App、移动端都能使用,一句话就能生成幻灯片、网站、视频和研究报告。它和 WorkBuddy 属于同一类,只是不绑定某个办公套件。
 
-它卖的是并行清理积压任务,而不是逐行结对。
+### 自主与云端 Agent
 
-GitHub Copilot 的入口最多。CLI、桌面 App、各家 IDE、GitHub.com 和移动端都有,外加 PR 审查、定时自动化、动态工作流。模型可以选,也可以自带密钥。
+Devin 走的是另一条路。它把自己定位成"能干三小时活"的自主软件工程师,主界面是云端 Web 工作台,里面带 shell、IDE 和浏览器,它干活时你可以随时接管。终端另有 Devin CLI,长任务用 `/handoff` 交回云端。
+
+它提供的是并行清理积压任务,而不是逐行结对。
+
+### 入口最全的一家
+
+GitHub Copilot 的入口最多。CLI、桌面 App、各家 IDE、GitHub.com 和移动端都有,外加 PR 审查、定时自动化、动态工作流。模型可以选择,也可以自带密钥。
 
 它真正占住的位置,是和代码托管绑在一起的那套工作流。单个 harness 反而次要。
 
-Manus 把同类能力搬到通用办公场景。Web、桌面 App、移动端都能用,一句话就能出幻灯片、网站、视频和研究报告。它和 WorkBuddy 属于同一类,只是不绑定某个办公套件。
+### 没有展开的
 
-Cursor 是 IDE 原生 Agent 的代表。可它的文档入口最近重定向到了别处,这次没核到一手资料。我没有硬写,细节以官方为准。
+Cursor 是 IDE 原生 Agent 的代表。可它的文档入口最近重定向到了别处,这次没有核到一手资料,细节以官方为准。
 
-把这些产品放在一起看,功能表已经很像了。计划模式、子 Agent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎人人都有。
+### 放在一起看
 
-选择时真正影响体验的,是模型能不能换、入口铺得多宽、钱怎么收。模型能换,你就有议价权。入口多,换个设备不用换工具。计费方式则直接决定月底账单长什么样。
+把这些产品放在一起看,功能表已经很像了。计划模式、Subagent、MCP、hooks、skills、沙箱、后台任务、GitHub 集成,几乎人人都有。
+
+选择时真正影响体验的,是模型能不能更换、入口覆盖得多宽、费用怎么计算。模型可以更换,你就有议价权;入口多,更换设备不必更换工具;计费方式则直接决定月底账单长什么样。
 
 ## 模型服务这一层
 
-Agent 只是壳,真正在烧的是模型服务。买法大致五类,同一个模型可能几种渠道都有,差别在谁来运维、发票开给谁、数据落在哪。
+Agent 只是外壳,真正消耗的是模型服务。购买方式大致五类,同一个模型可能几种渠道都有,差别在谁来运维、发票开给谁、数据落在哪里。
 
 | 渠道类型 | 代表 | 你买到的是什么 | 适合谁 |
 |---|---|---|---|
@@ -132,7 +139,7 @@ Agent 只是壳,真正在烧的是模型服务。买法大致五类,同一个模
 | 云平台 | AWS Bedrock、Google Cloud / Gemini Enterprise | 合规、区域、审计、既有云合同 | 企业 |
 | 聚合器 | OpenRouter | 一个接口几百个模型、fallback、BYOK | 评测、多模型产品 |
 | 推理托管 | Together、Fireworks、Groq、Replicate、Modal | 吞吐、延迟、部署与托管 | 自建服务、大规模推理 |
-| 国内一站式平台 | 火山方舟 | 豆包与第三方模型、Agent Plan 订阅 | 国内团队、一个账号跑多模型 |
+| 国内一站式平台 | 火山方舟 | 豆包与第三方模型、Agent Plan 订阅 | 国内团队、一个账号运行多模型 |
 
 同一批模型,怎么到你手里大致是这样:
 
@@ -153,110 +160,59 @@ flowchart LR
 
 每家模型公司都有自己的 API。Anthropic 的 API 按百万 token 计费,缓存和批处理另有价目。OpenAI 的主入口是 Responses API,老的 Assistants API 已经进了迁移名单。
 
-Google 的 Gemini API 带上下文缓存和 Batch。DeepSeek 的文档和价格页一向写得直白,版本要看清:官网最新是 V4.1-Flash-1214,方舟上挂的还是 V4.1-Flash-1017。阿里 Qwen、月之暗面 Kimi、智谱 GLM、xAI Grok 各有 API 与订阅入口。
+Google 的 Gemini API 带上下文缓存和 Batch。DeepSeek 的文档和价格页一向写得直白,版本需要留意:官网最新是 V4.1-Flash-1214,方舟上提供的还是 V4.1-Flash-1017。阿里 Qwen、月之暗面 Kimi、智谱 GLM、xAI Grok 各有 API 与订阅入口。
 
 ### 国内的一站式平台:火山方舟
 
 火山方舟是字节的一站式平台,主力是自家的 Doubao 系列。文本有 Doubao-Seed-Evolving 和 Seed-2.1-pro/turbo,视频有 Seedance,图像有 Seedream,另有语音合成、声音复刻和向量化模型。
 
-它同时也是多模型货架。Agent Plan 里能选 MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K3.1-pro 等第三方模型。计费有按量、每日免费 token 和 Agent Plan 订阅三种,数字见后文的价格表。
+它同时也是多模型货架。Agent Plan 里可以选择 MiniMax-M4、GLM-5.4、DeepSeek-V4.1-Flash-1017、Kimi-K3.1-pro 等第三方模型。计费有按量、每日免费 token 和 Agent Plan 订阅三种,数字见后文的价格表。
 
-配套的方舟 CLI 能接 Claude Code、Cursor、TRAE。Agent Plan 也明说支持 Claude Code、Codex CLI、TRAE、OpenCode,以及 OpenClaw、Hermes Agent 这类通用 Agent。对国内用户,它解决的是网络和发票的问题。模型本身是不是最好,另说。
+配套的方舟 CLI 可以接入 Claude Code、Cursor、TRAE。Agent Plan 也明确支持 Claude Code、Codex CLI、TRAE、OpenCode,以及 OpenClaw、Hermes Agent 这类通用 Agent。对国内用户,它解决的是网络和发票的问题。模型本身是不是最好,另说。
 
 ### 云平台
 
 AWS Bedrock 把各家的基础模型搬进 AWS 账号。IAM、区域、审计、私有网络都跟着 AWS 的安全体系走。
 
-OpenAI 自己的文档里就有 Amazon Bedrock 的接入指南,模型公司和云平台并不互斥。Google Cloud 那边,Gemini Enterprise 按席位卖,也有席位费为 0、纯按量的档。微软 Azure 上的同类服务也在这个位置,细节以各家文档为准。
+OpenAI 自己的文档里就有 Amazon Bedrock 的接入指南,模型公司和云平台并不互斥。Google Cloud 那边,Gemini Enterprise 按席位销售,也有席位费为 0、纯按量的档。微软 Azure 上的同类服务也在这个位置,细节以各家文档为准。
 
-选云平台的理由通常是合规、数据驻留、已有云合同和安全体系。省下的是运维和合规成本,模型本身的价格并不会更低。代价是上新可能慢半拍,能力也不一定和官方 API 齐平,用之前对一遍功能清单。
+选择云平台的理由通常是合规、数据驻留、已有云合同和安全体系。节省下的是运维和合规成本,模型本身的价格并不会更低。代价是上新可能慢半拍,能力也不一定和官方 API 齐平,使用之前核对一遍功能清单。
 
 ### 聚合器与推理托管
 
-OpenRouter 是聚合器的代表。一个接口后面几百个模型,自动 fallback,按请求挑性价比最高的路由,支持自带密钥(BYOK),Business/Enterprise 还能指定 EU in-region 路由。
+OpenRouter 是聚合器的代表。一个接口后面几百个模型,自动 fallback,按请求选择性价比最高的路由,支持自带密钥(BYOK),Business/Enterprise 还能指定 EU in-region 路由。
 
-文本之外,它也提供 embeddings、图像生成、TTS、STT、视频和 Batch 端点。做多模型评测,或者产品里需要随时换模型,它是最省事的一层。
+文本之外,它也提供 embeddings、图像生成、TTS、STT、视频和 Batch 端点。做多模型评测,或者产品里需要随时更换模型,它是最省事的一层。
 
-Together、Fireworks、Groq、Replicate、Modal 这类公司卖的是推理托管。同一个开源模型,吞吐、延迟、价格取决于它们的算力和调度。它们不拥有模型品牌,拥有的是机队。
+Together、Fireworks、Groq、Replicate、Modal 这类公司提供的是推理托管。同一个开源模型,吞吐、延迟、价格取决于它们的算力和调度。它们不拥有模型品牌,拥有的是机队。
 
 ## 钱怎么算
 
-钱大致花在两个地方:按月买一个额度包,或者按实际用量付费。很多产品把两者混着来。
+钱大致花在两个地方:按月购买一个额度包,或者按实际用量付费。很多产品把两者混在一起。
 
 订阅按月固定收费,额度按 5 小时和每周滚动,用不完不结转。账单好预测。代价是额度上限握在厂商手里,长任务跑到一半被限速是常态。
 
-按量计费按百万 token 算,输入、输出、缓存命中各不同价。同一份工作换个模型,账单能差一个量级。这是价目表本身决定的,和运营无关。
+按量计费按百万 token 计算,输入、输出、缓存命中各不同价。同一份工作更换模型,账单能差一个量级。这是价目表本身决定的,和运营无关。
 
 混合计费也常见:订阅里带一定额度的 API credits,超出再按量。
 
-下面的数字是 2026 年 12 月从各官网核到的。产品线变得快,下单前再对一遍。
+具体价目、WorkBuddy 积分和限速规则放在附录。
 
-### Agent 与订阅产品
-
-| 产品 | 档位 | 价格 |
-|---|---|---|
-| Claude | Pro | $20/月,年付折合 $17 |
-| Claude | Max | $100 或 $200/月 |
-| Claude | Team 席位 | 标准 $20(年付)/$25(月付),高级 $100/$125 |
-| Claude | 额度倍数 | Pro 1x,Max 5x,Ultra 每周 10x 且无 5 小时限制 |
-| ChatGPT | Go / Plus / Pro / Business / Enterprise | 按人头收费,具体以官网为准 |
-| ChatGPT Business | 席位 | 标准席每月带 $20 API credits,高级席 $100,workspace 池化上限 $500,年付一次给一年 |
-| Antigravity | 免费 / AI Pro / AI Ultra | 免费档给 Gemini 4 Hydrogen,Pro/Ultra 解锁更多模型 |
-| Gemini Enterprise | Standard / Plus | 每席 $30/月起,标准席每月带 $10 池化额度,Plus $15;另有席位费为 0、纯按量的档 |
-| opencode | OpenCode Go | $10/月 |
-| GLM Coding Plan | Lite / Pro / Max | $18/月起;5 小时 2,000 / 12,000 / 28,000 credits,每周 10,000 / 60,000 / 140,000;非高峰五折,可加购 Credits Pack |
-| Kimi | 会员 / Kimi Code | 订阅制,价格以 kimi.com 与 code.kimi.ai 为准 |
-| 火山方舟 | Agent Plan Small / Medium / Large / Max | Small 每月 20,000 燃料值,后三档 5x / 12.5x / 25x;Small 与 Medium 限时 9.9 元起 |
-| Grok Build、Devin、GitHub Copilot、Manus | 个人 / 团队 | 订阅为主,未核到固定价目,以官网为准 |
-
-### 按量计费
-
-| 渠道 | 价格 |
-|---|---|
-| Gemini API 文本模型 | 每百万 token 输入 $0.75、输出 $3.75 起,贵的到 $7.20/$36;AI Studio 有免费额度,付费档 Batch 五折 |
-| 火山方舟 Doubao-Seed-Evolving | 每百万 token 输入 6 元起、输出 30 元起;每天可领单模型最高 500 万免费 token |
-| Kimi 开放平台 API | 只有按量计费,没有订阅 |
-| 其他官方 API | Anthropic 按百万 token 计,缓存与批处理另有价目;其余各家以官网价目为准 |
-
-### WorkBuddy 的积分
-
-WorkBuddy 是积分制,价格分个人版和跨应用会员两条线(连续包月 7 折,连续包年 5.6 折)。
-
-| 套餐 | 每月积分 | 标价 |
-|---|---:|---:|
-| 体验版 | 500 | 免费 |
-| 标准版 | 4,000 | ¥99(活动 ¥70) |
-| 高级版 | 9,000 | ¥199(活动 ¥140) |
-| 旗舰版 | 50,000 | ¥999 |
-| Buddy One VIP | 50,000,跨应用共享 | ¥700(原价 ¥1399) |
-
-积分是内部计价单位,不是 token 数。不同模型和工具扣多少分,以官方计费页为准。
-
-Buddy One VIP 把 WorkBuddy 旗舰版、腾讯会议专业版、腾讯文档超级会员 Plus、ima 和腾讯网盘的额度放进同一个池子,带 1TB 共享存储。适合本来就在腾讯生态里办公的人。
-
-我的建议很直接。个人先从订阅开始,因为你不知道自己一个月会用多少。跑满一个月,再看用量记录决定续订阅还是转 API。团队反过来,按量加云平台更可控,但一定先设预算上限和速率限制。一个失控的 Agent 跑一晚上,能烧掉一个月的席位费。
+我的建议很直接。个人先从订阅开始,因为你不知道自己一个月会用多少。用满一个月,再查看用量记录决定续订阅还是转 API。团队反过来,按量加云平台更可控,但一定先设置预算上限和速率限制。一个失控的 Agent 运行一晚上,能消耗掉一个月的席位费。
 
 ## 限速、额度和速度
 
 限速的数字和你感受到的快慢,不是一回事。
 
-厂商通常卡三道:每分钟请求数(RPM)、每分钟 token 数(TPM)、每天的 token 数或请求数(TPD/RPD)。有的还按并发连接数算。这些是上限,不是保证。实际每秒生成多少 token,还取决于模型大小、当时的负载、你所在的区域和账号档位。
+厂商通常设置三道限制:每分钟请求数(RPM)、每分钟 token 数(TPM)、每天的 token 数或请求数(TPD/RPD),有的还按并发连接数计算。这些是上限,不是保证。实际每秒生成多少 token,还取决于模型大小、当时的负载、你所在的区域和账号档位。
 
-| 渠道 | 限什么 | 核到的规则 |
-|---|---|---|
-| Anthropic API | RPM、输入 TPM、输出 TPM,按模型分档 | Start / Build / Scale 三档,月度消费上限分别是 $500 / $1,000 / $200,000;缓存命中的输入不计入输入 TPM;用 token bucket,另有 ramp limit 防突增 |
-| Gemini API | RPM、TPM、RPD,按项目和模型 | 免费档到 Tier 3 逐级放宽;每日额度按太平洋时间零点重置;另有 10 分钟滚动的消费上限,按档位从 $10 到 $200 |
-| DeepSeek | 并发数 | flash 2,500、v4-pro 500,按账号算;超额返回 429;提额免费,可申请 |
-| Kimi 开放平台 | 并发、RPM、TPM、TPD | 按累计充值分档;联网搜索 QPS 单独计算;异常行为触发风控限速后不能解除 |
-| 智谱 GLM | 并发数 | 按模型和权益等级;Coding Plan 按套餐,官方建议 Lite 单项目、Pro 一两个、Max 两个以上;低峰动态提升 |
-| 火山方舟 | RPM、TPM、TPD、并发 | 每个模型独立;默认配额和当前配额可通过 API 查询;可申请提额 |
-| OpenRouter | 免费模型请求数、每 IP 突发、credits | 免费模型有每日请求上限;多开账号或 key 不提高额度,容量按全局治理 |
+各渠道的具体规则见附录。
 
-OpenAI 的限速在控制台按项目和档位显示,这次没有逐条核,不列数字。
+OpenAI 的限速在控制台按项目和档位显示,具体数字以控制台为准。
 
-订阅型 Agent 更不透明。你买到的是额度倍数,比如 Claude 的 1x、5x、10x,不是每秒 token 数。排队、模型切换、高峰期都会影响手感。Anthropic 还给部分模型开了 fast mode,单独一套限速,算是对速度需求的一个官方回应。
+订阅型 Agent 更不透明。你买到的是额度倍数,比如 Claude 的 1x、5x、10x,不是每秒 token 数。排队、模型切换、高峰期都会影响手感。Anthropic 还为部分模型提供了 fast mode,单独一套限速,算是对速度需求的一个官方回应。
 
-想比较速度,别只看 TPM。在同一段 prompt 上量两个数:首 token 延迟,和每秒输出 token。官网一般只公布限速,不公布 tok/s,第三方测速也只代表它测的那个模型和那个渠道。
+想比较速度,不要只看 TPM。在同一段 prompt 上测量两个数:首 token 延迟,和每秒输出 token。官网一般只公布限速,不公布 tok/s,第三方测速也只代表它测试的那个模型和那个渠道。
 
 ## 中国大陆的情况
 
@@ -268,13 +224,13 @@ OpenAI 的帮助中心同样没有把中国大陆列进支持名单。原文写�
 
 Google 的情况分产品。Gemini Web 应用的支持列表里,中国大陆一条写的是"仅限 Workspace"。个人 Google 账号不在其中,工作账号要看 Workspace 版本。移动应用的名单另算,以官方页面为准。
 
-至于封号,两家都不是"技术上用不了",是"政策上不该用"。OpenAI 明说可能封锁或停用。Anthropic 的措辞是不支持,越区使用本身就不在服务条款覆盖范围内。社区里能看到被停用的报告,但个案原因(支付、共享、地区)很难从外面判断,这里不逐条引用。用第三方转售或代充,改变不了官方名单。
+封号不是技术问题,而是政策问题。OpenAI 明确说可能封锁或停用账号,Anthropic 则把越区使用列为不支持。用第三方转售或代充,改变不了官方名单。
 
 国内几家是另一回事。阿里 Qwen、月之暗面 Kimi、智谱 GLM、DeepSeek、字节方舟、腾讯 WorkBuddy、MiniMax 本来就在大陆运营,网络、支付、发票都不绕道。代价是模型和产品线受国内监管,有些能力(比如某些联网或生成内容)会被限制,以各家条款为准。
 
-海外订阅的支付是另一个坎。多数要海外信用卡,大陆发行的卡能不能过取决于卡和商户,以结账页为准。支付成功也不等于地区合规,这两件事经常被混为一谈。
+海外订阅的支付是另一个坎。多数需要海外信用卡,大陆发行的卡能不能通过取决于卡和商户,以结账页为准。支付成功也不等于地区合规。
 
-GitHub Copilot 在大陆的可用性,这次没有核到官方一手说明,不硬写,以 GitHub 文档为准。
+GitHub Copilot 在大陆的可用性以 GitHub 文档为准。
 
 ## 怎么选
 
@@ -311,3 +267,77 @@ flowchart TD
 选 Agent,其实是选一整套工作方式:它在哪几个界面出现、能不能换模型、配置跟着谁走。选模型服务,是选账单和数据落在哪。把这两件事分开看,大部分的"哪家强"之争会自动消解。
 
 价格和产品线变得很快。本文核到的数字以 2026 年 12 月的官方页面为准,下单前再对一遍。
+
+## 附录:明细数据
+
+价格和限速都是 2026 年 12 月从各官网核到的。产品线变化很快,下单前再核对一遍。
+
+### 模型家族
+
+| 厂商 | 2026 年底在售的家族 |
+|---|---|
+| Anthropic | Claude:Fable、Opus、Sonnet、Haiku |
+| OpenAI | GPT-6.3,以及另一条 GPT Sol 家族 |
+| Google | Gemini 4 的多个型号,外加几代 Flash |
+| DeepSeek | V4.1 Flash |
+| 阿里 | Qwen |
+| 月之暗面 | Kimi |
+| 智谱 | GLM-5.4、5.3、5.3-Flash |
+| xAI | Grok |
+| 字节 | Doubao-Seed-Evolving、Seed-2.1(文本),Seedance(视频),Seedream(图像) |
+| MiniMax | MiniMax-M4 |
+
+### 订阅价格
+
+| 产品 | 档位 | 价格 |
+|---|---|---|
+| Claude | Pro | $20/月,年付折合 $17 |
+| Claude | Max | $100 或 $200/月 |
+| Claude | Team 席位 | 标准 $20(年付)/$25(月付),高级 $100/$125 |
+| Claude | 额度倍数 | Pro 1x,Max 5x,Ultra 每周 10x 且无 5 小时限制 |
+| ChatGPT | Go / Plus / Pro / Business / Enterprise | 按人头收费,具体以官网为准 |
+| ChatGPT Business | 席位 | 标准席每月带 $20 API credits,高级席 $100,workspace 池化上限 $500,年付一次给一年 |
+| Antigravity | 免费 / AI Pro / AI Ultra | 免费档给 Gemini 4 Hydrogen,Pro/Ultra 解锁更多模型 |
+| Gemini Enterprise | Standard / Plus | 每席 $30/月起,标准席每月带 $10 池化额度,Plus $15;另有席位费为 0、纯按量的档 |
+| opencode | OpenCode Go | $10/月 |
+| GLM Coding Plan | Lite / Pro / Max | $18/月起;5 小时 2,000 / 12,000 / 28,000 credits,每周 10,000 / 60,000 / 140,000;非高峰五折,可加购 Credits Pack |
+| Kimi | 会员 / Kimi Code | 订阅制,价格以 kimi.com 与 code.kimi.ai 为准 |
+| 火山方舟 | Agent Plan Small / Medium / Large / Max | Small 每月 20,000 燃料值,后三档 5x / 12.5x / 25x;Small 与 Medium 限时 9.9 元起 |
+| Grok Build、Devin、GitHub Copilot、Manus | 个人 / 团队 | 订阅为主,未核到固定价目,以官网为准 |
+
+### 按量价格
+
+| 渠道 | 价格 |
+|---|---|
+| Gemini API 文本模型 | 每百万 token 输入 $0.75、输出 $3.75 起,贵的到 $7.20/$36;AI Studio 有免费额度,付费档 Batch 五折 |
+| 火山方舟 Doubao-Seed-Evolving | 每百万 token 输入 6 元起、输出 30 元起;每天可领单模型最高 500 万免费 token |
+| Kimi 开放平台 API | 只有按量计费,没有订阅 |
+| 其他官方 API | Anthropic 按百万 token 计,缓存与批处理另有价目;其余各家以官网价目为准 |
+
+### WorkBuddy 积分
+
+WorkBuddy 是积分制,价格分个人版和跨应用会员两条线(连续包月 7 折,连续包年 5.6 折)。
+
+| 套餐 | 每月积分 | 标价 |
+|---|---:|---:|
+| 体验版 | 500 | 免费 |
+| 标准版 | 4,000 | ¥99(活动 ¥70) |
+| 高级版 | 9,000 | ¥199(活动 ¥140) |
+| 旗舰版 | 50,000 | ¥999 |
+| Buddy One VIP | 50,000,跨应用共享 | ¥700(原价 ¥1399) |
+
+积分是内部计价单位,不是 token 数。不同模型和工具扣多少分,以官方计费页为准。
+
+Buddy One VIP 把 WorkBuddy 旗舰版、腾讯会议专业版、腾讯文档超级会员 Plus、ima 和腾讯网盘的额度放进同一个池子,带 1TB 共享存储。适合本来就在腾讯生态里办公的人。
+
+### 限速规则
+
+| 渠道 | 限什么 | 核到的规则 |
+|---|---|---|
+| Anthropic API | RPM、输入 TPM、输出 TPM,按模型分档 | Start / Build / Scale 三档,月度消费上限分别是 $500 / $1,000 / $200,000;缓存命中的输入不计入输入 TPM;用 token bucket,另有 ramp limit 防突增 |
+| Gemini API | RPM、TPM、RPD,按项目和模型 | 免费档到 Tier 3 逐级放宽;每日额度按太平洋时间零点重置;另有 10 分钟滚动的消费上限,按档位从 $10 到 $200 |
+| DeepSeek | 并发数 | flash 2,500、v4-pro 500,按账号算;超额返回 429;提额免费,可申请 |
+| Kimi 开放平台 | 并发、RPM、TPM、TPD | 按累计充值分档;联网搜索 QPS 单独计算;异常行为触发风控限速后不能解除 |
+| 智谱 GLM | 并发数 | 按模型和权益等级;Coding Plan 按套餐,官方建议 Lite 单项目、Pro 一两个、Max 两个以上;低峰动态提升 |
+| 火山方舟 | RPM、TPM、TPD、并发 | 每个模型独立;默认配额和当前配额可通过 API 查询;可申请提额 |
+| OpenRouter | 免费模型请求数、每 IP 突发、credits | 免费模型有每日请求上限;多开账号或 key 不提高额度,容量按全局治理 |
