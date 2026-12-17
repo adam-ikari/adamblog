@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <filter id="sc-shadow">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <style>
+    text { fill: #333333; }
+    .title { font-size: 24px; font-weight: 700; fill: #111827; }
+    .sub { font-size: 15px; fill: #64748b; }
+    .head { font-size: 13px; font-weight: 700; fill: #64748b; }
+    .name { font-size: 16px; font-weight: 700; }
+    .cell { font-size: 13px; fill: #334155; }
+    .muted { font-size: 13px; fill: #64748b; }
+    .note { font-size: 13px; fill: #64748b; }
+  </style>
+
+  <rect width="900" height="500" fill="#f8fafc"/>
+  <text x="450" y="36" text-anchor="middle" class="title">模型服务的五类渠道</text>
+  <text x="450" y="60" text-anchor="middle" class="sub">同一个模型可能几种渠道都有，差别在谁来运维、发票开给谁、数据落在哪里</text>
+
+  <text x="76" y="94" class="head">渠道</text>
+  <text x="185" y="94" class="head">代表</text>
+  <text x="475" y="94" class="head">你买到的是什么</text>
+  <text x="725" y="94" class="head">适合谁</text>
+
+  <!-- 1 官方直连 -->
+  <rect x="24" y="104" width="852" height="64" rx="8" fill="#eef2ff" stroke="#c7d2fe" filter="url(#sc-shadow)"/>
+  <circle cx="50" cy="136" r="15" fill="#6366f1"/>
+  <text x="50" y="141" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  <text x="76" y="132" class="name" fill="#312e81">官方直连</text>
+  <text x="76" y="152" class="muted">各家 API</text>
+  <text x="185" y="130" class="cell">Anthropic · OpenAI · Google</text>
+  <text x="185" y="150" class="cell">DeepSeek · Qwen · Kimi · xAI</text>
+  <text x="475" y="130" class="cell">模型本身和最新能力</text>
+  <text x="475" y="150" class="muted">按量计费为主</text>
+  <text x="725" y="130" class="cell">想用新模型</text>
+  <text x="725" y="150" class="cell">按量计费</text>
+
+  <!-- 2 云平台 -->
+  <rect x="24" y="176" width="852" height="64" rx="8" fill="#e0f2fe" stroke="#bae6fd" filter="url(#sc-shadow)"/>
+  <circle cx="50" cy="208" r="15" fill="#0ea5e9"/>
+  <text x="50" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">2</text>
+  <text x="76" y="204" class="name" fill="#0c4a6e">云平台</text>
+  <text x="76" y="224" class="muted">企业云账号</text>
+  <text x="185" y="202" class="cell">AWS Bedrock</text>
+  <text x="185" y="222" class="cell">Google Cloud / Gemini Enterprise</text>
+  <text x="475" y="202" class="cell">合规、区域、审计</text>
+  <text x="475" y="222" class="muted">既有云合同</text>
+  <text x="725" y="212" class="cell">企业</text>
+
+  <!-- 3 聚合器 -->
+  <rect x="24" y="248" width="852" height="64" rx="8" fill="#ecfdf5" stroke="#a7f3d0" filter="url(#sc-shadow)"/>
+  <circle cx="50" cy="280" r="15" fill="#10b981"/>
+  <text x="50" y="285" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3</text>
+  <text x="76" y="276" class="name" fill="#064e3b">聚合器</text>
+  <text x="76" y="296" class="muted">一个接口接多家</text>
+  <text x="185" y="284" class="cell">OpenRouter</text>
+  <text x="475" y="276" class="cell">一个接口几百个模型</text>
+  <text x="475" y="296" class="muted">fallback · BYOK</text>
+  <text x="725" y="276" class="cell">评测</text>
+  <text x="725" y="296" class="cell">多模型产品</text>
+
+  <!-- 4 推理托管 -->
+  <rect x="24" y="320" width="852" height="64" rx="8" fill="#fffbeb" stroke="#fde68a" filter="url(#sc-shadow)"/>
+  <circle cx="50" cy="352" r="15" fill="#f59e0b"/>
+  <text x="50" y="357" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">4</text>
+  <text x="76" y="348" class="name" fill="#78350f">推理托管</text>
+  <text x="76" y="368" class="muted">租算力跑模型</text>
+  <text x="185" y="346" class="cell">Together · Fireworks · Groq</text>
+  <text x="185" y="366" class="cell">Replicate · Modal</text>
+  <text x="475" y="348" class="cell">吞吐、延迟</text>
+  <text x="475" y="368" class="muted">部署与托管</text>
+  <text x="725" y="348" class="cell">自建服务</text>
+  <text x="725" y="368" class="cell">大规模推理</text>
+
+  <!-- 5 国内一站式 -->
+  <rect x="24" y="392" width="852" height="64" rx="8" fill="#fef2f2" stroke="#fecaca" filter="url(#sc-shadow)"/>
+  <circle cx="50" cy="424" r="15" fill="#ef4444"/>
+  <text x="50" y="429" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">5</text>
+  <text x="76" y="420" class="name" fill="#7f1d1d">国内一站式平台</text>
+  <text x="76" y="440" class="muted">多模型货架</text>
+  <text x="185" y="424" class="cell">火山方舟</text>
+  <text x="475" y="420" class="cell">豆包与第三方模型</text>
+  <text x="475" y="440" class="muted">Agent Plan 订阅</text>
+  <text x="725" y="420" class="cell">国内团队</text>
+  <text x="725" y="440" class="cell">一个账号运行多模型</text>
+
+  <text x="450" y="482" text-anchor="middle" class="note">渠道决定谁来运维、发票开给谁、数据落在哪里；价格与限速因渠道而异，具体以官方为准。</text>
+</svg>

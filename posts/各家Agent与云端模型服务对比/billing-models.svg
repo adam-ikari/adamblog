@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+  <defs>
+    <filter id="bm-shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <style>
+    text { fill: #333333; }
+    .title { font-size: 24px; font-weight: 700; fill: #111827; }
+    .sub { font-size: 15px; fill: #64748b; }
+    .card-title { font-size: 20px; font-weight: 700; }
+    .card-tag { font-size: 13px; fill: #64748b; }
+    .item { font-size: 13px; fill: #334155; }
+    .shape { font-size: 12px; fill: #64748b; }
+    .bar-label { font-size: 12px; font-weight: 600; }
+    .pick-title { font-size: 16px; font-weight: 700; fill: #1e293b; }
+    .pick { font-size: 13px; fill: #334155; }
+  </style>
+
+  <rect width="900" height="500" fill="#f8fafc"/>
+  <text x="450" y="36" text-anchor="middle" class="title">钱花在哪：订阅、按量、混合</text>
+  <text x="450" y="60" text-anchor="middle" class="sub">很多产品把几种计费混在一起，先看清账单是按什么算的</text>
+
+  <!-- 订阅 -->
+  <rect x="24" y="88" width="276" height="272" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#bm-shadow)"/>
+  <rect x="24" y="88" width="276" height="6" rx="3" fill="#6366f1"/>
+  <text x="48" y="124" class="card-title" fill="#312e81">订阅</text>
+  <text x="48" y="146" class="card-tag">按月买一个额度包</text>
+  <text x="48" y="180" class="item">· 按月固定收费</text>
+  <text x="48" y="206" class="item">· 额度按 5 小时 + 每周滚动</text>
+  <text x="48" y="232" class="item">· 用不完不结转</text>
+  <text x="48" y="258" class="item">· 账单好预测</text>
+  <text x="48" y="284" class="item">· 额度上限握在厂商手里</text>
+  <text x="48" y="316" class="shape">账单形状</text>
+  <rect x="48" y="326" width="228" height="18" rx="4" fill="#c7d2fe"/>
+  <text x="162" y="339" text-anchor="middle" class="bar-label" fill="#3730a3">固定月费</text>
+
+  <!-- 按量 -->
+  <rect x="312" y="88" width="276" height="272" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#bm-shadow)"/>
+  <rect x="312" y="88" width="276" height="6" rx="3" fill="#0ea5e9"/>
+  <text x="336" y="124" class="card-title" fill="#0c4a6e">按量</text>
+  <text x="336" y="146" class="card-tag">用多少付多少</text>
+  <text x="336" y="180" class="item">· 按百万 token 计费</text>
+  <text x="336" y="206" class="item">· 输入 / 输出 / 缓存命中不同价</text>
+  <text x="336" y="232" class="item">· 同一工作换模型可差一个量级</text>
+  <text x="336" y="258" class="item">· 成本随用法波动</text>
+  <text x="336" y="284" class="item">· 适合不可预测的用量</text>
+  <text x="336" y="316" class="shape">账单形状</text>
+  <rect x="336" y="326" width="88" height="18" rx="4" fill="#bae6fd"/>
+  <text x="380" y="339" text-anchor="middle" class="bar-label" fill="#075985">输入</text>
+  <rect x="430" y="326" width="62" height="18" rx="4" fill="#7dd3fc"/>
+  <text x="461" y="339" text-anchor="middle" class="bar-label" fill="#075985">输出</text>
+  <rect x="498" y="326" width="42" height="18" rx="4" fill="#38bdf8"/>
+  <text x="519" y="339" text-anchor="middle" class="bar-label" fill="#ffffff">缓存</text>
+  <text x="556" y="339" class="shape">随用量变</text>
+
+  <!-- 混合 -->
+  <rect x="600" y="88" width="276" height="272" rx="10" fill="#ffffff" stroke="#e2e8f0" filter="url(#bm-shadow)"/>
+  <rect x="600" y="88" width="276" height="6" rx="3" fill="#10b981"/>
+  <text x="624" y="124" class="card-title" fill="#064e3b">混合</text>
+  <text x="624" y="146" class="card-tag">额度包 + 超出按量</text>
+  <text x="624" y="180" class="item">· 订阅里带 API credits</text>
+  <text x="624" y="206" class="item">· 超出部分再按量</text>
+  <text x="624" y="232" class="item">· 常见于 Agent 订阅 + API</text>
+  <text x="624" y="258" class="item">· 先看清账单开给谁</text>
+  <text x="624" y="284" class="item">· 别为同一份能力付两遍</text>
+  <text x="624" y="316" class="shape">账单形状</text>
+  <rect x="624" y="326" width="110" height="18" rx="4" fill="#a7f3d0"/>
+  <text x="679" y="339" text-anchor="middle" class="bar-label" fill="#065f46">额度包</text>
+  <rect x="740" y="326" width="70" height="18" rx="4" fill="#34d399"/>
+  <text x="775" y="339" text-anchor="middle" class="bar-label" fill="#ffffff">超出</text>
+  <text x="820" y="339" class="shape">按量</text>
+
+  <!-- 怎么选 -->
+  <rect x="24" y="378" width="852" height="92" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="48" y="408" class="pick-title">怎么选</text>
+  <text x="48" y="434" class="pick">个人：先订阅，跑一个月，看用量记录再决定续订还是转 API。</text>
+  <text x="48" y="458" class="pick">团队：按量 + 云平台，先设预算上限和速率限制；失控的 Agent 一晚上能吃掉一个月席位费。</text>
+</svg>
